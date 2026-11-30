@@ -20,6 +20,7 @@ HiTrain és una aplicació pensada per registrar i consultar l'històric d'entre
 - `ra1-setup`: projecte base creat a l'EAC1.
 - `ra2-components`: branca de treball de l'EAC2, amb els components, el formulari de
   filtres, el control de flux i les millores d'accessibilitat i responsive.
+- `ra3-serveis`: branca de treball de l'EAC3, amb l'API local, els serveis HTTP, els formularis reactius i l'historial de cerques.
 
 ## Comandes per el projecte
 
@@ -46,6 +47,10 @@ ng build
 Executar API local:
 
 npm run api
+
+URL de l'API: http://localhost:4301/entrenaments
+
+Port de l'API: 4301
 
 ## Estat del projecte
 

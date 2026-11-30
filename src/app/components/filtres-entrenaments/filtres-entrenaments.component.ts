@@ -37,7 +37,7 @@ export class FiltresEntrenamentsComponent {
 
   // Envia els filtres quan el formulari és vàlid
   aplicar(): void {
-    if (this.formulari.invalid || this.formulari.pending) {
+    if (this.formulari.invalid) {
       this.formulari.markAllAsTouched();
       return;
     }
