@@ -1,0 +1,82 @@
+<section class="project-card">
+  <h2>Dades del projecte</h2>
+  <p>Framework: Angular 22</p>
+  <p>Estils: SCSS</p>
+  <p>Arquitectura: Standalone</p>
+  <p>Estat: Aplicació amb API REST, formularis reactius i historial de cerques</p>
+</section>
+
+<app-filtres-entrenaments
+  (filtresAplicats)="aplicarFiltres($event)"
+>
+</app-filtres-entrenaments>
+
+<!-- Mostra contingut segons l'estat del servei -->
+@let estatActual = entrenamentsService.estat();
+
+@switch (estatActual.estat) {
+  @case ('inicial') {
+    <p role="status">Preparant el llistat…</p>
+  }
+
+  @case ('carregant') {
+    <p role="status">Carregant entrenaments…</p>
+  }
+
+  @case ('error') {
+    <div class="estat-error">
+      <p role="alert">{{ estatActual.error }}</p>
+      <button
+        type="button"
+        (click)="entrenamentsService.reintentar()"
+      >
+        Reintentar
+      </button>
+    </div>
+  }
+
+  @case ('exit') {
+    <div class="layout-entrenaments">
+      <section class="resultats">
+        <h2>Els meus entrenaments</h2>
+
+        <p role="status">
+          Resultats: {{ estatActual.entrenaments.length }}
+        </p>
+
+        <app-llista-entrenaments
+          [entrenaments]="estatActual.entrenaments"
+          (entrenamentSeleccionat)="mostrarDetall($event)"
+        >
+        </app-llista-entrenaments>
+      </section>
+
+      <section
+        class="detall-entrenament"
+        aria-labelledby="titol-detall"
+      >
+        <h2 id="titol-detall">Detalls de l'entrenament</h2>
+
+        @if (entrenamentSeleccionat) {
+          <div class="detall-capcalera">
+            <h3>{{ entrenamentSeleccionat.nom }}</h3>
+            <span>
+              Data: {{ entrenamentSeleccionat.data | date: 'dd/MM/yyyy' }}
+            </span>
+          </div>
+
+          <p>{{ entrenamentSeleccionat.descripcio }}</p>
+        } @else {
+          <p>Seleccioneu un entrenament per veure'n els detalls.</p>
+        }
+      </section>
+    </div>
+  }
+}
+
+<!-- Mostra el formulari després dels estats del llistat -->
+<app-formulari-nou-entrenament />
+
+<aside class="note">
+  Nota: aquest projecte s'ampliarà durant el mòdul.
+</aside>

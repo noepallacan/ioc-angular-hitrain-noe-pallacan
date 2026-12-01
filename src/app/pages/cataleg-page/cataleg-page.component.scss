@@ -1,0 +1,102 @@
+h2 {
+  margin: 20px 0 0 0;
+}
+
+.project-card {
+  background-color: #d6dce2;
+  border: 1px solid #b7c7d9;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 25px 0;
+}
+
+.detall-entrenament {
+  background-color: #d5f1e3;
+  border: 1px solid #b4e7c9;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 25px;
+  margin-bottom: 0;
+}
+
+.layout-entrenaments {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.detall-capcalera {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 25px;
+  margin-bottom: 18px;
+
+  h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  span {
+    padding: 4px 10px;
+    background-color: #d0efdf;
+    color: #245c42;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+}
+
+.estat-error {
+  padding: 10px 0;
+  color: rgb(228, 74, 74);
+}
+
+.estat-error button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 5px;
+  background-color: #64748b;
+  color: white;
+  cursor: pointer;
+}
+
+.estat-error button:hover {
+  background-color: #59687c;
+  transition: background-color 0.2s ease;
+}
+
+.note {
+  padding: 1rem;
+  margin: 1rem 0;
+  background: #b7c7d9;
+  border-left: 4px solid #1976d2;
+}
+
+@media (max-width: 600px) {
+  .layout-entrenaments {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  .project-card,
+  .detall-entrenament {
+    padding: 15px;
+    margin: 10px 0;
+  }
+
+  .detall-capcalera {
+    margin-top: 15px;
+    gap: 8px;
+  }
+}

@@ -1,44 +1,66 @@
-import { Component, inject, signal, type OnInit } from '@angular/core';
-import { EntrenamentsService } from './services/entrenaments.service';
-import { RouterOutlet } from '@angular/router';
-import { DatePipe } from '@angular/common';
-import { LlistaEntrenamentsComponent } from './components/llista-entrenaments/llista-entrenaments.component';
-import { FiltresEntrenamentsComponent } from './components/filtres-entrenaments/filtres-entrenaments.component';
-import type { Entrenament, FiltresEntrenament, NouEntrenament } from './models/entrenament.model';
-import { FormulariNouEntrenamentComponent } from './components/formulari-nou-entrenament/formulari-nou-entrenament.component';
+import { Component, inject, signal } from '@angular/core';
+
+import {
+  ActivatedRoute,
+  NavigationEnd,
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet,
+} from '@angular/router';
+
+import { filter } from 'rxjs';
+
+// import { AuthService } from './services/auth.service';
+
+interface Molla {
+  etiqueta: string;
+  url: string;
+}
 
 @Component({
-  imports: [
-    RouterOutlet,
-    DatePipe,
-    LlistaEntrenamentsComponent,
-    FiltresEntrenamentsComponent,
-    FormulariNouEntrenamentComponent,
-  ],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   selector: 'app-root',
   styleUrl: './app.component.scss',
   templateUrl: './app.component.html',
 })
-export class App implements OnInit {
-  protected readonly title = signal('ioc-angular-hitrain-noe-pallacan');
-  public nomApp = 'HiTrain';
+export class App {
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
-  private readonly entrenamentsService = inject(EntrenamentsService);
-  entrenamentSeleccionat: Entrenament | null = null;
+  // readonly auth = inject(AuthService);
 
-  // Demana la primera càrrega
-  ngOnInit(): void {
-    this.entrenamentsService.carregarTot();
+  readonly molles = signal<Molla[]>([]);
+
+  constructor() {
+    this.router.events
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe(() => this.molles.set(this.construeixMolles()));
   }
 
-  // Envia els filtres del formulari al servei
-  aplicarFiltres(filtres: FiltresEntrenament): void {
-    this.entrenamentSeleccionat = null;
-    this.entrenamentsService.cercar(filtres);
-  }
+  // Recorre la ruta activa i agafa els breadcrumb de cada nivell
+  private construeixMolles(): Molla[] {
+    const molles: Molla[] = [{ etiqueta: 'Inici', url: '/' }];
 
-  // Mostra el detall de l'entrenament clicat
-  mostrarDetall(entrenament: Entrenament): void {
-    this.entrenamentSeleccionat = entrenament;
+    let url = '';
+    let actual = this.route.root;
+
+    while (actual.firstChild) {
+      actual = actual.firstChild;
+
+      const segments = actual.snapshot.url.map((s) => s.path).join('/');
+
+      if (segments) {
+        url += `/${segments}`;
+      }
+
+      const etiqueta = actual.snapshot.data['breadcrumb'];
+
+      if (etiqueta && molles[molles.length - 1].etiqueta !== etiqueta) {
+        molles.push({ etiqueta, url });
+      }
+    }
+
+    return molles;
   }
 }
