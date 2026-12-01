@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CatalegPageComponent } from './cataleg-page.component';
+import { provideRouter } from '@angular/router';
 
 describe('CatalegPage', () => {
   let component: CatalegPageComponent;
@@ -8,6 +9,7 @@ describe('CatalegPage', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [CatalegPageComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CatalegPageComponent);
