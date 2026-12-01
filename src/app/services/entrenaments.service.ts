@@ -9,6 +9,7 @@ import {
   prepararEntrenamentApi,
 } from '../adaptadors/entrenament.adaptador';
 import type {
+  Entrenament,
   EntrenamentApiResponse,
   EstatEntrenaments,
   FiltresEntrenament,
@@ -105,6 +106,13 @@ export class EntrenamentsService {
         entrenaments.filter((entrenament) => entrenament.nom.toLowerCase().includes(cerca)),
       ),
     );
+  }
+
+  // Consulta un entrenament pel seu id
+  obtenirPerId(id: string): Observable<Entrenament> {
+    return this.http
+      .get<EntrenamentApiResponse>(`${this.apiUrl}/${id}`)
+      .pipe(map(adaptarEntrenamentApi));
   }
 
   // Prepara un missatge d'error per mostrar a la vista

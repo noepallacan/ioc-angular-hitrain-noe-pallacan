@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, inject } from '@angular/core';
+import { Component, Output, Input, EventEmitter, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import type {
   CategoriaEntrenament,
@@ -76,5 +76,12 @@ export class FiltresEntrenamentsComponent {
     });
 
     this.aplicar();
+  }
+
+  // Recupera els filtres inicials de la URL
+  @Input() set valorsInicials(filtres: FiltresEntrenament | undefined) {
+    if (filtres) {
+      this.formulari.patchValue(filtres, { emitEvent: false });
+    }
   }
 }

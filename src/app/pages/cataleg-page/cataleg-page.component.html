@@ -7,6 +7,7 @@
 </section>
 
 <app-filtres-entrenaments
+  [valorsInicials]="filtresActuals()"
   (filtresAplicats)="aplicarFiltres($event)"
 >
 </app-filtres-entrenaments>
@@ -26,57 +27,26 @@
   @case ('error') {
     <div class="estat-error">
       <p role="alert">{{ estatActual.error }}</p>
-      <button
-        type="button"
-        (click)="entrenamentsService.reintentar()"
-      >
-        Reintentar
-      </button>
+      <button type="button" (click)="entrenamentsService.reintentar()">Reintentar</button>
     </div>
   }
 
   @case ('exit') {
-    <div class="layout-entrenaments">
-      <section class="resultats">
-        <h2>Els meus entrenaments</h2>
+    <section class="resultats">
+      <h2>Els meus entrenaments</h2>
 
-        <p role="status">
-          Resultats: {{ estatActual.entrenaments.length }}
-        </p>
+      <p role="status">Resultats: {{ estatActual.entrenaments.length }}</p>
 
-        <app-llista-entrenaments
-          [entrenaments]="estatActual.entrenaments"
-          (entrenamentSeleccionat)="mostrarDetall($event)"
-        >
-        </app-llista-entrenaments>
-      </section>
-
-      <section
-        class="detall-entrenament"
-        aria-labelledby="titol-detall"
+      <app-llista-entrenaments
+        [entrenaments]="estatActual.entrenaments"
+        (entrenamentSeleccionat)="mostrarDetall($event)"
       >
-        <h2 id="titol-detall">Detalls de l'entrenament</h2>
-
-        @if (entrenamentSeleccionat) {
-          <div class="detall-capcalera">
-            <h3>{{ entrenamentSeleccionat.nom }}</h3>
-            <span>
-              Data: {{ entrenamentSeleccionat.data | date: 'dd/MM/yyyy' }}
-            </span>
-          </div>
-
-          <p>{{ entrenamentSeleccionat.descripcio }}</p>
-        } @else {
-          <p>Seleccioneu un entrenament per veure'n els detalls.</p>
-        }
-      </section>
-    </div>
+      </app-llista-entrenaments>
+    </section>
   }
 }
 
 <!-- Mostra el formulari després dels estats del llistat -->
 <app-formulari-nou-entrenament />
 
-<aside class="note">
-  Nota: aquest projecte s'ampliarà durant el mòdul.
-</aside>
+<aside class="note">Nota: aquest projecte s'ampliarà durant el mòdul.</aside>

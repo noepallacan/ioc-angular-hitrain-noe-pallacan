@@ -2,14 +2,14 @@
 
 ## Mapa de rutes
 
-| Ruta                | Component                    | Càrrega         | Protecció | Paràmetres |
-| ------------------- | ---------------------------- | --------------- | --------- | ---------- |
-| `/`                 | Redirecció a `/cataleg`      | -               | -         | -          |
-| `/cataleg`          | `CatalegPageComponent`       | `loadComponent` | Pública   | -          |
-| `/entrenaments/:id` | `DetallPageComponent`        | `loadComponent` | Pública   | `:id`      |
-| `/login`            | `LoginPageComponent`         | `loadComponent` | Pública   | -          |
-| `/estadistiques`    | `EstadistiquesPageComponent` | `loadComponent` | Pública   | -          |
-| `**`                | Redirecció a `/cataleg`      | -               | -         | -          |
+| Ruta                | Component                    | Càrrega         | Protecció | Paràmetres                              |
+| ------------------- | ---------------------------- | --------------- | --------- | --------------------------------------- |
+| `/`                 | Redirecció a `/cataleg`      | -               | -         | -                                       |
+| `/cataleg`          | `CatalegPageComponent`       | `loadComponent` | Pública   | `?terme=&categoria=`                    |
+| `/entrenaments/:id` | `DetallPageComponent`        | `loadComponent` | Pública   | `:id`, `?tab=descripcio` o `?tab=dades` |
+| `/login`            | `LoginPageComponent`         | `loadComponent` | Pública   | -                                       |
+| `/estadistiques`    | `EstadistiquesPageComponent` | `loadComponent` | Pública   | -                                       |
+| `**`                | Redirecció a `/cataleg`      | -               | -         | -                                       |
 
 ## Navegació principal
 
