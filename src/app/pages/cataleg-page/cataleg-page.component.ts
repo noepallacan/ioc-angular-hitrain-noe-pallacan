@@ -6,7 +6,6 @@ import { map, distinctUntilChanged } from 'rxjs';
 import { EntrenamentsService } from '../../services/entrenaments.service';
 import { LlistaEntrenamentsComponent } from '../../components/llista-entrenaments/llista-entrenaments.component';
 import { FiltresEntrenamentsComponent } from '../../components/filtres-entrenaments/filtres-entrenaments.component';
-import { FormulariNouEntrenamentComponent } from '../../components/formulari-nou-entrenament/formulari-nou-entrenament.component';
 import type { Entrenament, FiltresEntrenament } from '../../models/entrenament.model';
 
 @Component({
@@ -14,7 +13,6 @@ import type { Entrenament, FiltresEntrenament } from '../../models/entrenament.m
   imports: [
     LlistaEntrenamentsComponent,
     FiltresEntrenamentsComponent,
-    FormulariNouEntrenamentComponent,
   ],
   templateUrl: './cataleg-page.component.html',
   styleUrl: './cataleg-page.component.scss',

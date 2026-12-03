@@ -61,11 +61,11 @@ h2 {
   background-color: #64748b;
   color: white;
   cursor: pointer;
-}
 
-.estat-error button:hover {
-  background-color: #59687c;
-  transition: background-color 0.2s ease;
+  &:hover {
+    background-color: #59687c;
+    transition: background-color 0.2s ease;
+  }
 }
 
 .note {

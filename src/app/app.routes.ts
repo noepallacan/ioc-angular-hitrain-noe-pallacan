@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-// import { authGuard } from './guards/auth.guard';
+import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -33,16 +33,14 @@ export const routes: Routes = [
       ),
     data: { breadcrumb: 'Estadístiques' },
   },
-  /*
+
   {
     path: 'admin',
     canActivate: [authGuard],
-    loadChildren: () =>
-      import('./features/admin/admin.routes')
-        .then((m) => m.ADMIN_ROUTES),
+    loadChildren: () => import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
     data: { breadcrumb: 'Administració' },
   },
-  */
+
   {
     path: '**',
     redirectTo: 'cataleg',

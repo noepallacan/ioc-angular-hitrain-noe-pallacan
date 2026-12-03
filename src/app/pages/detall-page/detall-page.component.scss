@@ -28,7 +28,7 @@
 .pestanyes {
   display: flex;
   gap: 0.5rem;
-  border-bottom: 2px solid #e0e0e0;
+  border-bottom: 2px solid #d3d1d1;
 
   a {
     padding: 0.5rem 1rem;
@@ -83,16 +83,17 @@ dl {
 }
 
 .detall-error a {
-    padding: 0.3rem 1rem;
-    border: none;
-    text-decoration: none;
-    border-radius: 6px;
-    cursor: pointer;
-    background: #8099aa;
-    color: #fff;
-}
-
-.detall-error a:hover{
+  padding: 0.3rem 1rem;
+  border: none;
+  text-decoration: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #8099aa;
+  color: #fff;
+  
+  &:hover{
     background-color: #718796;
     transition-duration: 0.3s;
+  }
 }
+
