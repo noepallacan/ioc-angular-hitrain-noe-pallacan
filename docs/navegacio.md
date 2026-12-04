@@ -88,4 +88,8 @@ dins de `features/admin/`.
 
 - Càrrega diferida de les pàgines amb `loadComponent`.
 - Càrrega diferida de la secció d'administració amb `loadChildren`.
-- Preloading amb `withPreloading(PreloadAllModules)` a `app.config.ts`.
+- Preloading amb `withPreloading(PreloadAllModules)`.
+- `OnPush` a `LlistaEntrenamentsComponent`,
+  `TargetaEntrenamentComponent` i `EstadistiquesCatalegComponent`.
+- Virtualització amb Angular CDK i `cdk-virtual-scroll-viewport`.
+- `@defer (on viewport)` per al component d'estadístiques.

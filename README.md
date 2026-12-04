@@ -21,6 +21,7 @@ HiTrain és una aplicació pensada per registrar i consultar l'històric d'entre
 - `ra2-components`: branca de treball de l'EAC2, amb els components, el formulari de
   filtres, el control de flux i les millores d'accessibilitat i responsive.
 - `ra3-serveis`: branca de treball de l'EAC3, amb l'API local, els serveis HTTP, els formularis reactius i l'historial de cerques.
+- `ra4-navegacio`: branca de treball de l'EAC4, amb navegació, autenticació simulada, lazy loading i optimitzacions de rendiment.
 
 ## Comandes per el projecte
 
@@ -102,6 +103,59 @@ Serveis creats:
 
 - `EntrenamentsService`: gestiona les peticions HTTP, els filtres, els estats i els reintents.
 - `HistorialCerquesService`: gestiona l'historial de cerques guardat al navegador.
+
+## Estat de l'EAC4
+
+- Navegació entre pàgines amb Angular Router.
+- Indicador de ruta activa i fil d'Ariadna.
+- Vista de detall dels entrenaments amb paràmetres de ruta.
+- Conservació dels filtres i pestanyes amb queryParams.
+- Autenticació simulada amb signals i localStorage.
+- Protecció de la secció d'administració amb authGuard i returnUrl.
+- Lazy loading i preloading.
+- Virtualització de la llista amb Angular CDK.
+- Estadístiques amb càrrega diferida.
+
+### Mapa de rutes
+
+| Ruta                | Funcionalitat                   | Protecció |
+| ------------------- | ------------------------------- | --------- |
+| `/`                 | Redirecció al catàleg           | -         |
+| `/cataleg`          | Llista i cerca d'entrenaments   | Pública   |
+| `/entrenaments/:id` | Detall de l'entrenament         | Pública   |
+| `/login`            | Inici de sessió                 | Pública   |
+| `/admin/nou`        | Alta d'entrenaments             | authGuard |
+| `/estadistiques`    | Estadístiques dels entrenaments | Pública   |
+| `**`                | Redirecció al catàleg           | -         |
+
+### Autenticació simulada
+
+La ruta `/admin/nou` requereix iniciar sessió.
+
+Credencials de prova:
+
+- Usuari: qualsevol nom de 3 caràcters com a mínim.
+- Contrasenya: `ioc2026`.
+
+La sessió es conserva mitjançant localStorage.
+L'autenticació és exclusivament didàctica.
+
+### Decisions de rendiment
+
+- Lazy loading amb loadComponent i loadChildren.
+- Preloading amb PreloadAllModules.
+- OnPush als components de llista, targeta i estadístiques
+  per evitar comprovacions innecessàries.
+- Virtualització de la llista amb Angular CDK per reduir
+  el nombre de targetes presents al DOM.
+- Càrrega diferida de les estadístiques amb @defer (on viewport).
+
+### Build de producció
+
+- Comanda: `ng build`.
+- Mida inicial: 314,46 kB.
+- Transferència estimada: 88,10 kB.
+- Chunks lazy: 10.
 
 ## Enllaç del repositori
 
