@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 
 import { FormulariNouEntrenamentComponent } from '../../../components/formulari-nou-entrenament/formulari-nou-entrenament.component';
 import { AuthService } from '../../../services/auth.service';
 
 @Component({
-  imports: [FormulariNouEntrenamentComponent, RouterLink],
+  imports: [FormulariNouEntrenamentComponent],
   selector: 'app-admin-page',
   styleUrl: './admin-page.component.scss',
   templateUrl: './admin-page.component.html',

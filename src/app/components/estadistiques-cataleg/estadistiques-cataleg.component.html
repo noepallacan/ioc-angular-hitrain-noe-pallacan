@@ -1,0 +1,15 @@
+<section class="estadistiques">
+  <h2>Resum dels entrenaments</h2>
+
+  <p>
+    Entrenaments: <strong>{{ entrenaments.length }}</strong>
+    · Durada mitjana:
+    <strong>{{ duradaMitjana | number: '1.2-2' }} minuts</strong>
+  </p>
+
+  <ul>
+    @for (fila of perCategoria; track fila.categoria) {
+      <li>{{ fila.categoria }}: {{ fila.total }}</li>
+    }
+  </ul>
+</section>

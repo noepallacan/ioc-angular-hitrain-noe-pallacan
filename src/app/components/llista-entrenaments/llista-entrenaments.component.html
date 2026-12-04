@@ -1,12 +1,15 @@
 <section class="llista">
-  @for (entrenament of entrenaments; track entrenament.id) {
-
-    <app-targeta-entrenament
-      [entrenament]="entrenament"
-      (seleccionat)="seleccionar($event)">
-    </app-targeta-entrenament>
-
-  } @empty {
-    <p>No hi ha entrenaments per mostrar.</p>
+  @if (entrenaments.length > 0) {
+    <cdk-virtual-scroll-viewport
+      [itemSize]="alcadaFila"
+      class="viewport"
+      aria-label="Llistat d'entrenaments"
+    >
+      <div *cdkVirtualFor="let entrenament of entrenaments; trackBy: trackById" class="fila">
+        <app-targeta-entrenament [entrenament]="entrenament" (seleccionat)="seleccionar($event)" />
+      </div>
+    </cdk-virtual-scroll-viewport>
+  } @else {
+    <p role="status">No hi ha entrenaments per mostrar.</p>
   }
 </section>

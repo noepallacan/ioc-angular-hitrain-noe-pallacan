@@ -1,1 +1,11 @@
-<p>estadistiques-page works!</p>
+<h2>Estadístiques</h2>
+
+<p>Consulta el resum dels entrenaments registrats a HiTrain.</p>
+
+@defer (on viewport) {
+  <app-estadistiques-cataleg [entrenaments]="entrenamentsService.estat().entrenaments" />
+} @placeholder {
+  <p>Les estadístiques es carregaran quan arribeu aquí.</p>
+} @loading (minimum 300ms) {
+  <p>Carregant estadístiques...</p>
+}
